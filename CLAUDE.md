@@ -2,6 +2,8 @@
 
 Dashboard that monitors uptime, performance, SSL and SEO for several websites. See `README.md` for features and `HANDOFF.md` for the current task (public demo on Vercel).
 
+Documentation index: `docs/README.md`.
+
 ## Stack
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Prisma 5 + SQLite, Lighthouse, pdfkit / pdf-lib.
