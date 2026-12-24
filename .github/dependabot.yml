@@ -1,0 +1,20 @@
+# Version updates go to dev and are published with the next release. Security updates ignore
+# target-branch: Dependabot opens those against the default branch (master).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule: { interval: monthly }
+    # Skip releases less than a week old, so a bad or hijacked one has time to be pulled.
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    # Majors stay out of the group: each one gets its own PR and cannot block the rest.
+    groups:
+      dependencies: { patterns: ['*'], update-types: [minor, patch] }
